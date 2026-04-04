@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SHEDY'S BANK</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #0a0a0a;
+    color: white;
+}
+
+/* LOGIN SCREEN */
+.login-container {
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.login-box {
+    background: #1a1a1a;
+    padding: 30px;
+    border-radius: 15px;
+    text-align: center;
+    width: 90%;
+    max-width: 300px;
+}
+
+.login-box h1 {
+    color: #8a2be2;
+}
+
+input {
+    width: 100%;
+    padding: 12px;
+    margin-top: 15px;
+    border: none;
+    border-radius: 8px;
+    background: #000;
+    color: white;
+    text-align: center;
+    font-size: 18px;
+}
+
+button {
+    width: 100%;
+    padding: 12px;
+    margin-top: 15px;
+    border: none;
+    border-radius: 8px;
+    background: #8a2be2;
+    color: white;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+.error {
+    color: red;
+    font-size: 14px;
+    margin-top: 10px;
+}
+
+/* DASHBOARD */
+.dashboard {
+    display: none;
+}
+
+/* HEADER */
+.header {
+    padding: 15px;
+    font-size: 18px;
+    font-weight: bold;
+}
+
+/* BALANCE CARD */
+.balance-card {
+    background: linear-gradient(135deg, #6a0dad, #8a2be2);
+    margin: 15px;
+    padding: 20px;
+    border-radius: 15px;
+}
+
+.balance {
+    font-size: 28px;
+    margin-top: 10px;
+}
+
+/* ACTIONS */
+.actions {
+    display: flex;
+    justify-content: space-around;
+    margin: 15px;
+}
+
+.actions div {
+    background: #1a1a1a;
+    padding: 15px;
+    border-radius: 10px;
+}
+
+/* BOTTOM NAV */
+.bottom-nav {
+    position: fixed;
+    bottom: 0;
+    width: 100%;
+    background: black;
+    display: flex;
+    justify-content: space-around;
+    padding: 10px 0;
+}
+
+.bottom-nav div {
+    color: #aaa;
+    font-size: 12px;
+}
+
+.bottom-nav .active {
+    color: #8a2be2;
+}
+</style>
+</head>
+
+<body>
+
+<!-- LOGIN -->
+<div class="login-container" id="login">
+    <div class="login-box">
+        <h1>SHEDY'S BANK</h1>
+        <p>Enter 6-digit PIN</p>
+        <input type="password" id="pin" maxlength="6" placeholder="******">
+        <button onclick="login()">Login</button>
+        <div class="error" id="error"></div>
+    </div>
+</div>
+
+<!-- DASHBOARD -->
+<div class="dashboard" id="dashboard">
+    
+    <div class="header">Welcome Back 👋</div>
+
+    <div class="balance-card">
+        <div>Available Balance</div>
+        <div class="balance">₦10,000,000</div>
+    </div>
+
+    <div class="actions">
+        <div>My Shedy</div>
+        <div>Other Bank</div>
+        <div>Withdraw</div>
+    </div>
+
+    <div class="bottom-nav">
+        <div class="active">Home</div>
+        <div>Search</div>
+        <div>Our Service</div>
+        <div>About</div>
+        <div>Me</div>
+    </div>
+
+</div>
+
+<script>
+const correctPin = "123456"; // Change this PIN
+
+function login() {
+    const pin = document.getElementById("pin").value;
+    const error = document.getElementById("error");
+
+    if (pin.length !== 6) {
+        error.textContent = "PIN must be 6 digits";
+        return;
+    }
+
+    if (pin === correctPin) {
+        document.getElementById("login").style.display = "none";
+        document.getElementById("dashboard").style.display = "block";
+    } else {
+        error.textContent = "Incorrect PIN";
+    }
+}
+</script>
+
+</body>
+</html>
